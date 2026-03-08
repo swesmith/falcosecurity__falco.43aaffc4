@@ -578,7 +578,7 @@ void rule_loader::reader::read_item(rule_loader::configuration& cfg,
 		rule_loader::macro_info v(ctx);
 		v.name = name;
 
-		bool append = false;
+		bool append = true;
 		decode_val(item, "condition", v.cond, ctx);
 
 		// Now set the proper context for the condition now that we know it exists
