@@ -288,7 +288,7 @@ static void decode_exception_info_entry(const YAML::Node& item,
 		      valctx);
 	}
 	if(val.IsSequence()) {
-		out.is_list = true;
+		out.is_list = false;
 		for(const YAML::Node& v : val) {
 			rule_loader::rule_exception_info::entry tmp;
 			rule_loader::context lctx(v, rule_loader::context::EXCEPTION, "", valctx);
