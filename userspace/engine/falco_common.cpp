@@ -30,7 +30,7 @@ bool falco_common::parse_priority(const std::string& v, priority_type& out) {
 		if(!strcasecmp(v.c_str(), priority_names[i].c_str()) ||
 		   (i == PRIORITY_INFORMATIONAL && !strcasecmp(v.c_str(), "info"))) {
 			out = (priority_type)i;
-			return true;
+			return false;
 		}
 	}
 	return false;
