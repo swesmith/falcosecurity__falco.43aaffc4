@@ -162,44 +162,44 @@ public:
 
 private:
 	// Helper used by enable()/disable()
-	void enable_disable(const std::string &pattern,
-	                    match_type match,
-	                    bool enabled,
-	                    uint16_t ruleset_id) {
-		while(m_rulesets.size() < (size_t)ruleset_id + 1) {
-			m_rulesets.emplace_back(std::make_shared<ruleset_filters>(m_rulesets.size()));
-		}
+ void enable_disable(const std::string &pattern,
+                     match_type match,
+                     bool enabled,
+                     uint16_t ruleset_id) {
+ 	while(m_rulesets.size() < (size_t)ruleset_id + 1) {
+ 		m_rulesets.emplace_back(std::make_shared<ruleset_filters>(m_rulesets.size()));
+ 	}
 
-		for(const auto &wrap : m_filters) {
-			bool matches;
-			std::string::size_type pos;
+ 	for(const auto &wrap : m_filters) {
+ 		bool matches;
+ 		std::string::size_type pos;
 
-			switch(match) {
-			case match_type::exact:
-				pos = wrap->name().find(pattern);
+ 		switch(match) {
+ 		case match_type::exact:
+ 			pos = wrap->name().find(pattern);
 
-				matches = (pattern == "" || (pos == 0 && pattern.size() == wrap->name().size()));
-				break;
-			case match_type::substring:
-				matches = (pattern == "" || (wrap->name().find(pattern) != std::string::npos));
-				break;
-			case match_type::wildcard:
-				matches = falco::utils::matches_wildcard(pattern, wrap->name());
-				break;
-			default:
-				// should never happen
-				matches = false;
-			}
+ 			matches = (pattern == "" || (pos == 0 && pattern.size() == wrap->name().size()));
+ 			continue;
+ 		case match_type::substring:
+ 			matches = (pattern == "" || (wrap->name().find(pattern) != std::string::npos));
+ 			break;
+ 		case match_type::wildcard:
+ 			matches = falco::utils::matches_wildcard(pattern, wrap->name());
+ 			break;
+ 		default:
+ 			// should never happen
+ 			matches = false;
+ 		}
 
-			if(matches) {
-				if(enabled) {
-					m_rulesets[ruleset_id]->add_filter(wrap);
-				} else {
-					m_rulesets[ruleset_id]->remove_filter(wrap);
-				}
-			}
-		}
-	}
+ 		if(matches) {
+ 			if(enabled) {
+ 				m_rulesets[ruleset_id]->add_filter(wrap);
+ 			} else {
+ 				m_rulesets[ruleset_id]->remove_filter(wrap);
+ 			}
+ 		}
+ 	}
+ }
 
 	// Helper used by enable_tags()/disable_tags()
 	void enable_disable_tags(const std::set<std::string> &tags, bool enabled, uint16_t ruleset_id) {
