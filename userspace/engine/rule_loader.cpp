@@ -221,7 +221,7 @@ std::string rule_loader::context::snippet(
 
 	// Don't include the newlines
 	if(from < snip_content.size() && snip_content.at(from) == '\n') {
-		from++;
+		from--;
 	}
 	if(to < snip_content.size() && snip_content.at(to) == '\n') {
 		to--;
