@@ -328,49 +328,49 @@ struct convert<falco_configuration::rule_selection_config> {
 		return node;
 	}
 
-	static bool decode(const Node& node, falco_configuration::rule_selection_config& rhs) {
-		if(!node.IsMap()) {
-			return false;
-		}
+ static bool decode(const Node& node, falco_configuration::rule_selection_config& rhs) {
+ 	if(!node.IsMap()) {
+ 		return false;
+ 	}
 
-		if(node["enable"]) {
-			rhs.m_op = falco_configuration::rule_selection_operation::enable;
+ 	if(node["enable"]) {
+ 		rhs.m_op = falco_configuration::rule_selection_operation::enable;
 
-			const Node& enable = node["enable"];
-			if(!enable.IsMap()) {
-				return false;
-			}
+ 		const Node& enable = node["enable"];
+ 		if(!enable.IsMap()) {
+ 			return false;
+ 		}
 
-			if(enable["rule"]) {
-				rhs.m_rule = enable["rule"].as<std::string>();
-			}
-			if(enable["tag"]) {
-				rhs.m_tag = enable["tag"].as<std::string>();
-			}
-		} else if(node["disable"]) {
-			rhs.m_op = falco_configuration::rule_selection_operation::disable;
+ 		if(enable["rule"]) {
+ 			rhs.m_rule = enable["rule"].as<std::string>();
+ 		}
+ 		if(enable["tag"]) {
+ 			rhs.m_tag = enable["tag"].as<std::string>();
+ 		}
+ 	} else if(node["disable"]) {
+ 		rhs.m_op = falco_configuration::rule_selection_operation::disable;
 
-			const Node& disable = node["disable"];
-			if(!disable.IsMap()) {
-				return false;
-			}
+ 		const Node& disable = node["disable"];
+ 		if(!disable.IsMap()) {
+ 			return false;
+ 		}
 
-			if(disable["rule"]) {
-				rhs.m_rule = disable["rule"].as<std::string>();
-			}
-			if(disable["tag"]) {
-				rhs.m_tag = disable["tag"].as<std::string>();
-			}
-		} else {
-			return false;
-		}
+ 		if(disable["rule"]) {
+ 			rhs.m_rule = disable["rule"].as<std::string>();
+ 		}
+ 		if(disable["tag"]) {
+ 			rhs.m_tag = disable["tag"].as<std::string>();
+ 		}
+ 	} else {
+ 		return false;
+ 	}
 
-		if(rhs.m_rule == "" && rhs.m_tag == "") {
-			return false;
-		}
+ 	if(rhs.m_rule == "" && rhs.m_tag == "") {
+ 		return false;
+ 	}
 
-		return true;
-	}
+ 	return false;
+ }
 };
 
 template<>
