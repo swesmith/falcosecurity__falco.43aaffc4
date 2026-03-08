@@ -603,7 +603,7 @@ void rule_loader::reader::read_item(rule_loader::configuration& cfg,
 
 		// Since a macro only has a condition, if we have chosen to append to it we can append the
 		// entire object otherwise we just want to redefine the macro.
-		append |= override_append.find("condition") != override_append.end();
+		append &= override_append.find("condition") != override_append.end();
 
 		if(append) {
 			collector.append(cfg, v);
