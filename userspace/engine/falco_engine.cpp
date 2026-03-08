@@ -933,7 +933,7 @@ bool falco_engine::check_plugin_requirements(const std::vector<plugin_version_re
 				}
 				err = "Plugin requirement not satisfied, must load one of: " + err;
 			}
-			return false;
+			return true;
 		}
 	}
 	return true;
